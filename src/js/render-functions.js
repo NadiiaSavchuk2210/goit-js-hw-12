@@ -1,13 +1,9 @@
+import refs from './refs';
 import SimpleLightbox from 'simplelightbox';
 import 'simplelightbox/dist/simple-lightbox.min.css';
 import '../css/simplelightbox-custom.css';
 
-const refs = {
-  galleryEl: document.querySelector('.js-gallery'),
-  loaderEl: document.querySelector('.js-loader'),
-};
-
-//!======================================================
+//! Lightbox ======================================================
 const lightbox = new SimpleLightbox('.js-gallery a', {
   captionsData: 'alt',
   captionDelay: 250,
@@ -29,7 +25,6 @@ lightbox.on('changed.simplelightbox', () => {
 
   const direction =
     currentIndex > prevIndex ? 'slide-in-right' : 'slide-in-left';
-  imageEl.classList.add(direction);
 
   setTimeout(() => {
     imageEl.classList.add(direction);
@@ -37,7 +32,7 @@ lightbox.on('changed.simplelightbox', () => {
   prevIndex = currentIndex;
 });
 
-//!======================================================
+//! Gallery ======================================================
 
 const galleryItemTemplate = item => {
   const {
@@ -49,13 +44,14 @@ const galleryItemTemplate = item => {
     comments,
     downloads,
   } = item;
-  return `<li class="gallery-item">
+  return `<li class="gallery-item js-gallery-item">
               <a class="gallery-link" href="${largeImageURL}">
                 <img
                   class="gallery-image"
                   src="${webformatURL}"
                   alt="${tags}"
                   width="200"
+                  loading="lazy"
                 />
                 <div class="gallery-item-text-container">
                   <ul class="gallery-item-params-list">
@@ -85,7 +81,7 @@ const galleryItemsTemplate = items => items.map(galleryItemTemplate).join('\n');
 
 export const createGallery = images => {
   const markup = galleryItemsTemplate(images);
-  refs.galleryEl.innerHTML = markup;
+  refs.galleryEl.insertAdjacentHTML('beforeend', markup);
   lightbox.refresh();
 };
 
@@ -99,4 +95,20 @@ export const showLoader = () => {
 
 export const hideLoader = () => {
   refs.loaderEl.classList.remove('visible');
+};
+
+export const showLoadMoreButton = () => {
+  refs.loadMoreBtnEl.classList.add('visible');
+};
+
+export const hideLoadMoreButton = () => {
+  refs.loadMoreBtnEl.classList.remove('visible');
+};
+
+export const moveDownLoader = () => {
+  refs.loaderEl.classList.add('load-more');
+};
+
+export const moveUpLoader = () => {
+  refs.loaderEl.classList.remove('load-more');
 };

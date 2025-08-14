@@ -39,8 +39,9 @@
   font-weight: 400 !important;
 }
 
-.iziToast.custom-success-toast,
-.iziToast.custom-error-toast {
+.iziToast.custom-info-toast,
+.iziToast.custom-error-toast,
+.iziToast.custom-success-toast {
   padding: 20px;
   max-height: 64px;
   color: var(--light-primary-color);
@@ -56,8 +57,13 @@
   background-color: var(--success-color);
 }
 
+.iziToast.custom-info-toast {
+  background-color: var(--info-color);
+}
+
 .iziToast.custom-error-toast .iziToast-icon,
-.iziToast.custom-success-toast .iziToast-icon {
+.iziToast.custom-success-toast .iziToast-icon,
+.iziToast.custom-info-toast .iziToast-icon {
   margin: 0 !important;
   position: static !important;
   background-size: contain;
@@ -75,8 +81,13 @@
   background-image: url('../img/icons/toast-success-icon.svg') !important;
 }
 
+.iziToast.custom-info-toast .iziToast-icon {
+  background-image: url('../img/icons/toast-info-icon.svg') !important;
+}
+
 .iziToast.custom-error-toast > .iziToast-close,
-.iziToast.custom-success-toast > .iziToast-close {
+.iziToast.custom-success-toast > .iziToast-close,
+.iziToast.custom-info-toast > .iziToast-close {
   background-image: url('../img/icons/toast-close.svg') !important;
   background-size: contain;
   background-repeat: no-repeat;
@@ -87,7 +98,9 @@
   top: 24px !important;
   right: 20px !important;
 }
-.iziToast.custom-error-toast .iziToast-close:hover {
+
+.iziToast.custom-error-toast .iziToast-close:hover,
+.iziToast.custom-info-toast .iziToast-close:hover {
   opacity: 1;
 }
 
@@ -109,6 +122,10 @@
   background-color: var(--success-progress-background);
 }
 
+.iziToast.custom-info-toast > .iziToast-progressbar {
+  background-color: var(--info-progress-background);
+}
+
 .iziToast > .iziToast-progressbar > div {
   height: 4px !important;
   border-radius: 0;
@@ -123,14 +140,20 @@
   background-color: var(--error-progress-color) !important;
 }
 
+.iziToast.custom-info-toast > .iziToast-progressbar > div {
+  background-color: var(--info-progress-color) !important;
+}
+
 .iziToast.custom-error-toast .iziToast-title,
-.iziToast.custom-success-toast .iziToast-title {
+.iziToast.custom-success-toast .iziToast-title,
+.iziToast.custom-info-toast .iziToast-title {
   font-weight: 600;
   margin-bottom: 4px;
 }
 
 .iziToast.custom-error-toast .iziToast-message,
-.iziToast.custom-success-toast .iziToast-message {
+.iziToast.custom-success-toast .iziToast-message,
+.iziToast.custom-info-toast .iziToast-message {
   margin: 0 24px 0 0 !important;
   color: var(--light-primary-color) !important;
 }

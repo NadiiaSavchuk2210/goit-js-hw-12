@@ -2,21 +2,25 @@ import axios from 'axios';
 const BASE_URL = 'https://pixabay.com/api/';
 const API_KEY = '51672284-48fde91a1596d0a82418a0c9e';
 
-export const getImagesByQuery = query => {
-  const data = axios
-    .get(BASE_URL, {
-      params: {
-        key: API_KEY,
-        q: query,
-        image_type: 'photo',
-        orientation: 'horizontal',
-        safesearch: true,
-      },
-    })
-    .then(res => res.data)
-    .catch(error => {
-      throw error;
-    });
+export const getImagesByQuery = async (query, page) => {
+  const isEmptyQuery = query.trim().length === 0;
 
-  return data;
+  if (isEmptyQuery || page < 1) {
+    console.error('Invalid parameters');
+    throw new Error('Invalid parameters');
+  }
+
+  const response = await axios.get(BASE_URL, {
+    params: {
+      key: API_KEY,
+      q: query,
+      per_page: 15,
+      page,
+      image_type: 'photo',
+      orientation: 'horizontal',
+      safesearch: true,
+    },
+  });
+
+  return response.data;
 };
